@@ -157,7 +157,7 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
     <div class="wrap">
       <span class="eyebrow">Services</span>
       <h2>Airport transfers and rides around Hurghada</h2>
-      <p class="lead">Tell me where you are and where you are going. I reply with the price, you agree it in the chat, and the car is there.</p>
+      <p class="lead">Tell me where you are and where you are going. I reply with the price, you agree it in the chat, and we confirm the pickup there.</p>
 
       <div class="grid two" style="margin-top:26px">
 
@@ -302,9 +302,9 @@ b.addEventListener('click',function(){
 <script>
 addEventListener('load',function(){
  function ld(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;document.body.appendChild(s)}
- ld('hero.js',function(){var h=document.querySelector('.hero');if(h&&window.TAXI_HERO){h.style.background='linear-gradient(rgba(11,22,38,.6),rgba(11,22,38,.82)),url('+window.TAXI_HERO+') center/cover no-repeat'}});
+ ld('hero.js?v=2',function(){var h=document.querySelector('.hero');if(h&&window.TAXI_HERO){h.style.background='linear-gradient(rgba(11,22,38,.6),rgba(11,22,38,.82)),url('+window.TAXI_HERO+') center/cover no-repeat'}});
  var sec=document.getElementById('photos'),mark=document.getElementById('photosMark');
- function build(){ld('photos.js',function(){var p=window.TAXI_PHOTOS||[];if(!p.length)return;var box=document.getElementById('shots');p.forEach(function(x){var f=document.createElement('figure'),i=document.createElement('img'),c=document.createElement('figcaption');i.src=x.src;i.alt=x.alt||'';i.loading='lazy';c.textContent=x.cap||'';f.appendChild(i);f.appendChild(c);box.appendChild(f)});sec.style.display='block'})}
+ function build(){ld('photos.js?v=2',function(){var p=window.TAXI_PHOTOS||[];if(!p.length)return;var box=document.getElementById('shots');p.forEach(function(x){var f=document.createElement('figure'),i=document.createElement('img'),c=document.createElement('figcaption');i.src=x.src;i.alt=x.alt||'';i.loading='lazy';c.textContent=x.cap||'';f.appendChild(i);f.appendChild(c);box.appendChild(f)});sec.style.display='block'})}
  if('IntersectionObserver' in window&&mark){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();build()}},{rootMargin:'800px 0px'});o.observe(mark)}else{build()}
 });
 </script>
