@@ -204,6 +204,7 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
     </div>
   </section>
 
+  <div id="photosMark"></div>
   <section id="photos" style="display:none">
     <style>
       .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 14px;margin:18px -20px 0;padding-left:20px;padding-right:20px;-webkit-overflow-scrolling:touch}
@@ -299,7 +300,13 @@ b.addEventListener('click',function(){
 });})();
 </script>
 <script>
-addEventListener('load',function(){var s=document.createElement('script');s.src='photos.js';s.onload=function(){if(window.TAXI_HERO){var hh=document.getElementById('top');if(hh){hh.style.backgroundImage='linear-gradient(rgba(11,27,51,.55),rgba(11,27,51,.8)),url('+window.TAXI_HERO+')';hh.style.backgroundSize='cover';hh.style.backgroundPosition='center'}}var p=window.TAXI_PHOTOS||[];if(!p.length)return;var box=document.getElementById('shots');p.forEach(function(x){var f=document.createElement('figure'),i=document.createElement('img'),c=document.createElement('figcaption');i.src=x.src;i.alt=x.alt||'';i.loading='lazy';c.textContent=x.cap||'';f.appendChild(i);f.appendChild(c);box.appendChild(f)});document.getElementById('photos').style.display='block'};document.body.appendChild(s)});
+addEventListener('load',function(){
+ function ld(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;document.body.appendChild(s)}
+ ld('hero.js',function(){var h=document.querySelector('.hero');if(h&&window.TAXI_HERO){h.style.background='linear-gradient(rgba(11,22,38,.6),rgba(11,22,38,.82)),url('+window.TAXI_HERO+') center/cover no-repeat'}});
+ var sec=document.getElementById('photos'),mark=document.getElementById('photosMark');
+ function build(){ld('photos.js',function(){var p=window.TAXI_PHOTOS||[];if(!p.length)return;var box=document.getElementById('shots');p.forEach(function(x){var f=document.createElement('figure'),i=document.createElement('img'),c=document.createElement('figcaption');i.src=x.src;i.alt=x.alt||'';i.loading='lazy';c.textContent=x.cap||'';f.appendChild(i);f.appendChild(c);box.appendChild(f)});sec.style.display='block'})}
+ if('IntersectionObserver' in window&&mark){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();build()}},{rootMargin:'800px 0px'});o.observe(mark)}else{build()}
+});
 </script>
 </body>
 </html>
