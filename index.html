@@ -24,6 +24,8 @@
   --max:1080px;
 }
 *{box-sizing:border-box}
+.l{display:none}
+html[lang="en"] .l.en,html[lang="ru"] .l.ru,html[lang="de"] .l.de{display:inline}
 html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:17px}
 a{color:inherit}
@@ -200,6 +202,31 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
           <a class="btn btn-wa" href="https://wa.me/201111175771?text=Hello%2C%20I%27d%20like%20a%20city%20tour%20in%20Hurghada.%20Hotel%3A%20___%20Date%20and%20time%3A%20___%20Passengers%3A%20___">Book on WhatsApp</a>
         </article>
 
+        <article class="card" id="vipCard">
+          <div class="ico-badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16"/><path d="M5.5 17v-4.6l1.9-4.3A1.6 1.6 0 0 1 8.9 7h6.2a1.6 1.6 0 0 1 1.5.9l1.9 4.4V17"/><circle cx="8" cy="17.6" r="1.6"/><circle cx="16" cy="17.6" r="1.6"/></svg></div>
+          <h3><span class="l en">VIP ride in a private car</span><span class="l ru">VIP-поездка на частном автомобиле</span><span class="l de">VIP-Fahrt im Privatwagen</span></h3>
+          <p><span class="l en">A grey Toyota sedan for a private ride in Hurghada.</span><span class="l ru">Серый седан Toyota для частной поездки по Хургаде.</span><span class="l de">Eine graue Toyota-Limousine für eine private Fahrt in Hurghada.</span></p>
+          <ul class="facts">
+            <li><span class="l en"><b>Send</b> pickup, destination and time</span><span class="l ru"><b>Пришлите</b> место посадки, пункт назначения и время</span><span class="l de"><b>Senden Sie</b> Abholort, Ziel und Uhrzeit</span></li>
+            <li><span class="l en"><b>Price</b> agreed before you get in</span><span class="l ru"><b>Цена</b> согласована до посадки</span><span class="l de"><b>Preis</b> vereinbart, bevor Sie einsteigen</span></li>
+            <li><span class="l en"><b>Details</b> confirmed on WhatsApp</span><span class="l ru"><b>Детали</b> подтверждаем в WhatsApp</span><span class="l de"><b>Details</b> per WhatsApp bestätigt</span></li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/201111175771?text=Hello%2C%20I%27d%20like%20a%20VIP%20car%20in%20Hurghada.%20From%3A%20___%20To%3A%20___%20Date%20and%20time%3A%20___">Book on WhatsApp</a>
+        </article>
+
+        <article class="card" id="busCard">
+          <div class="ico-badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18"/><path d="M4.5 17V8.5A2.5 2.5 0 0 1 7 6h7.5L19.5 10v7"/><path d="M8.5 6v11"/><path d="M14.5 6v4h5"/></svg></div>
+          <h3><span class="l en">Microbus for 5 or more passengers</span><span class="l ru">Микроавтобус от 5 пассажиров</span><span class="l de">Minibus ab 5 Fahrgästen</span></h3>
+          <p><span class="l en">A white Toyota microbus for a group travelling together in Hurghada.</span><span class="l ru">Белый микроавтобус Toyota для группы, которая едет вместе по Хургаде.</span><span class="l de">Ein weißer Toyota-Minibus für eine Gruppe, die gemeinsam in Hurghada unterwegs ist.</span></p>
+          <ul class="facts">
+            <li><span class="l en"><b>Groups</b> of 5 or more passengers</span><span class="l ru"><b>Группы</b> от 5 пассажиров</span><span class="l de"><b>Gruppen</b> ab 5 Fahrgästen</span></li>
+            <li><span class="l en"><b>Inside</b> seats with belts, armrests and curtains on the windows</span><span class="l ru"><b>Внутри</b> сиденья с ремнями, подлокотниками и шторками на окнах</span><span class="l de"><b>Innen</b> Sitze mit Gurten, Armlehnen und Vorhängen an den Fenstern</span></li>
+            <li><span class="l en"><b>Send</b> pickup, destination, time and number of passengers</span><span class="l ru"><b>Пришлите</b> место посадки, пункт назначения, время и число пассажиров</span><span class="l de"><b>Senden Sie</b> Abholort, Ziel, Uhrzeit und Anzahl der Fahrgäste</span></li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/201111175771?text=Hello%2C%20I%27d%20like%20a%20microbus%20for%205%20or%20more%20passengers%20in%20Hurghada.%20From%3A%20___%20To%3A%20___%20Date%20and%20time%3A%20___">Book on WhatsApp</a>
+        </article>
+
+
       </div>
     </div>
   </section>
@@ -288,7 +315,7 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
   </a>
 </div>
 
-<script src="i18n.js?v=1"></script>
+<script src="i18n.js?v=2"></script>
 <script>
 if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 (function(){var b=document.getElementById('installBtn'),h=document.getElementById('installHint'),d=null;
@@ -307,6 +334,7 @@ addEventListener('load',function(){
  function ld(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;document.body.appendChild(s)}
  ld('hero.js?v=2',function(){var h=document.querySelector('.hero');if(h&&window.TAXI_HERO){h.style.background='linear-gradient(rgba(11,22,38,.6),rgba(11,22,38,.82)),url('+window.TAXI_HERO+') center/cover no-repeat'}});
  ld('airport.js?v=2',function(){if(!window.TAXI_AIRPORT)return;var cs=document.querySelectorAll('article.card');for(var k=0;k<cs.length;k++){var h=cs[k].querySelector('h3');if(h&&/airport transfers/i.test(h.textContent)){var im=document.createElement('img');im.src=window.TAXI_AIRPORT;im.alt='A guest with luggage at Hurghada airport next to a taxi';im.style.cssText='display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 30%;border-radius:12px;margin:0 0 14px';cs[k].insertBefore(im,cs[k].firstChild);break}}});
+ ld('cards.js?v=1',function(){var v=document.getElementById('vipCard'),b=document.getElementById('busCard');function put(c,src,alt,pos){if(!c||!src)return;var i=document.createElement('img');i.src=src;i.alt=alt;i.loading='lazy';i.style.cssText='display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:'+pos+';border-radius:12px;margin:0 0 14px';c.insertBefore(i,c.firstChild)}put(v,window.TAXI_VIPIMG,'Grey Toyota sedan, front view','50% 35%');put(b,window.TAXI_BUSIMG,'Seats inside the microbus','50% 55%')});
  var sec=document.getElementById('photos'),mark=document.getElementById('photosMark');
  function build(){ld('photos.js?v=2',function(){var p=window.TAXI_PHOTOS||[];if(!p.length)return;var box=document.getElementById('shots');p.forEach(function(x){var f=document.createElement('figure'),i=document.createElement('img'),c=document.createElement('figcaption');i.src=x.src;i.alt=x.alt||'';i.loading='lazy';c.textContent=x.cap||'';f.appendChild(i);f.appendChild(c);box.appendChild(f)});sec.style.display='block';ld('photos2.js?v=1',function(){var q=window.TAXI_PHOTOS2||[];q.forEach(function(x){var f=document.createElement('figure'),i=document.createElement('img'),c=document.createElement('figcaption');i.src=x.src;i.alt=x.alt||'';i.loading='lazy';c.textContent=x.cap||'';f.appendChild(i);f.appendChild(c);document.getElementById('shots').appendChild(f)});ld('photos3.js?v=1',function(){var p3=window.TAXI_PHOTOS3||[],last=null,row=null,anchor=document.getElementById('shots');p3.forEach(function(x){if(x.g!==last){last=x.g;var h=document.createElement('h3');h.textContent=x.g;h.style.cssText='margin:22px 0 0;font-size:18px';row=document.createElement('div');row.className='shots';anchor.parentNode.appendChild(h);anchor.parentNode.appendChild(row)}var f=document.createElement('figure'),i=document.createElement('img'),c=document.createElement('figcaption');i.src=x.src;i.alt=x.alt||'';i.loading='lazy';c.textContent=x.cap||'';f.appendChild(i);f.appendChild(c);row.appendChild(f)});ld('videos.js?v=3',function(){})})})})}
  if('IntersectionObserver' in window&&mark){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();build()}},{rootMargin:'800px 0px'});o.observe(mark)}else{build()}
