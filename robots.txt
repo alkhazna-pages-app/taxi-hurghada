@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alkhazna-pages-app.github.io/taxi-hurghada/sitemap.xml
