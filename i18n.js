@@ -99,8 +99,8 @@ ru:{t:"TAXI Hurghada | Частное такси и трансферы из аэ
 de:{t:"TAXI Hurghada | Privattaxi & Flughafentransfers",d:"Privattaxi in Hurghada: Flughafentransfers, Abholung am Hotel und Fahrten nach Sahl Hasheesh, El Gouna, Makadi Bay und Soma Bay. Feste Preise, vor der Fahrt vereinbart, Service rund um die Uhr. Buchung per WhatsApp.",o:"Flughafentransfers, Abholung am Hotel und Fahrten in Hurghada. Feste Preise, vor der Fahrt vereinbart, Service rund um die Uhr. Buchung per WhatsApp: 0020 111 117 5771.",call:"Anrufen ",play:"Video abspielen: "}
 };
 var WA={
-ru:{g:"Здравствуйте! Мне нужно такси в Хургаде. Откуда: ___ Куда: ___ Дата и время: ___",a:"Здравствуйте! Мне нужен трансфер из аэропорта Хургады. Номер рейса: ___ Дата и время прилёта: ___ Отель: ___ Количество пассажиров: ___",h:"Здравствуйте! Мне нужна встреча у отеля в Хургаде. Отель: ___ Куда ехать: ___ Дата и время: ___ Количество пассажиров: ___",c:"Здравствуйте! Хочу заказать экскурсию по Хургаде. Отель: ___ Дата и время: ___ Количество пассажиров: ___",v:"Здравствуйте! Мне нужен VIP-автомобиль в Хургаде. Откуда: ___ Куда: ___ Дата и время: ___",b:"Здравствуйте! Мне нужен микроавтобус в Хургаде, пассажиров 5 или больше. Откуда: ___ Куда: ___ Дата и время: ___"},
-de:{g:"Guten Tag, ich brauche ein Taxi in Hurghada. Von: ___ Nach: ___ Datum und Uhrzeit: ___",a:"Guten Tag, ich brauche einen Flughafentransfer in Hurghada. Flugnummer: ___ Ankunftsdatum und -zeit: ___ Hotel: ___ Passagiere: ___",h:"Guten Tag, ich möchte eine Abholung am Hotel in Hurghada. Hotel: ___ Ziel: ___ Datum und Uhrzeit: ___ Passagiere: ___",c:"Guten Tag, ich möchte eine Stadtrundfahrt in Hurghada buchen. Hotel: ___ Datum und Uhrzeit: ___ Passagiere: ___",v:"Guten Tag, ich brauche einen VIP-Wagen in Hurghada. Von: ___ Nach: ___ Datum und Uhrzeit: ___",b:"Guten Tag, ich brauche einen Minibus in Hurghada für 5 oder mehr Fahrgäste. Von: ___ Nach: ___ Datum und Uhrzeit: ___"}
+ru:{g:"Здравствуйте! Мне нужно такси в Хургаде. Откуда: ___ Куда: ___ Дата и время: ___",a:"Здравствуйте! Мне нужен трансфер из аэропорта Хургады. Номер рейса: ___ Дата и время прилёта: ___ Отель: ___ Количество пассажиров: ___",h:"Здравствуйте! Мне нужна встреча у отеля в Хургаде. Отель: ___ Куда ехать: ___ Дата и время: ___ Количество пассажиров: ___",c:"Здравствуйте! Хочу заказать экскурсию по Хургаде. Отель: ___ Дата и время: ___ Количество пассажиров: ___",v:"Здравствуйте! Мне нужен VIP-автомобиль в Хургаде. Откуда: ___ Куда: ___ Дата и время: ___",e:"Здравствуйте! Хочу поездку в Эль-Гуну из Хургады, туда и обратно в тот же день. Отель: ___ Дата и время: ___ Количество пассажиров: ___",b:"Здравствуйте! Мне нужен микроавтобус в Хургаде, пассажиров 5 или больше. Откуда: ___ Куда: ___ Дата и время: ___"},
+de:{g:"Guten Tag, ich brauche ein Taxi in Hurghada. Von: ___ Nach: ___ Datum und Uhrzeit: ___",a:"Guten Tag, ich brauche einen Flughafentransfer in Hurghada. Flugnummer: ___ Ankunftsdatum und -zeit: ___ Hotel: ___ Passagiere: ___",h:"Guten Tag, ich möchte eine Abholung am Hotel in Hurghada. Hotel: ___ Ziel: ___ Datum und Uhrzeit: ___ Passagiere: ___",c:"Guten Tag, ich möchte eine Stadtrundfahrt in Hurghada buchen. Hotel: ___ Datum und Uhrzeit: ___ Passagiere: ___",v:"Guten Tag, ich brauche einen VIP-Wagen in Hurghada. Von: ___ Nach: ___ Datum und Uhrzeit: ___",e:"Guten Tag, ich möchte einen Tagesausflug nach El Gouna ab Hurghada, hin und zurück am selben Tag. Hotel: ___ Datum und Uhrzeit: ___ Passagiere: ___",b:"Guten Tag, ich brauche einen Minibus in Hurghada für 5 oder mehr Fahrgäste. Von: ___ Nach: ___ Datum und Uhrzeit: ___"}
 };
 var L=['en','ru','de'],cur='en';
 function norm(s){return s.replace(/\s+/g,' ').trim()}
@@ -125,7 +125,7 @@ function doAttr(el,lang){
   var h=el.__wh;
   if(lang==='en'){el.setAttribute('href',h);return}
   var i=h.indexOf('text=');if(i<0)return;
-  var en=decodeURIComponent(h.slice(i+5)),key=/vip/i.test(en)?'v':/microbus/i.test(en)?'b':/airport transfer/i.test(en)?'a':/hotel pickup/i.test(en)?'h':/city tour/i.test(en)?'c':'g';
+  var en=decodeURIComponent(h.slice(i+5)),key=/el gouna/i.test(en)?'e':/vip/i.test(en)?'v':/microbus/i.test(en)?'b':/airport transfer/i.test(en)?'a':/hotel pickup/i.test(en)?'h':/city tour/i.test(en)?'c':'g';
   el.setAttribute('href',h.slice(0,i+5)+encodeURIComponent(WA[lang][key]));
  }
 }
@@ -145,6 +145,9 @@ function setMeta(lang){
  document.title=T;
  var q=function(s,v){var e=document.querySelector(s);if(e&&v)e.setAttribute('content',v)};
  q('meta[name=description]',Dd);q('meta[property="og:title"]',T);q('meta[property="og:description"]',O);
+ var BASE='https://alkhazna-pages-app.github.io/taxi-hurghada/',u=BASE+(lang==='en'?'':'?lang='+lang);
+ var c=document.querySelector('link[rel="canonical"]');if(c)c.setAttribute('href',u);
+ q('meta[property="og:url"]',u);
  document.documentElement.lang=lang;
 }
 function paint(){
